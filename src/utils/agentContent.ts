@@ -182,7 +182,7 @@ export function llmsTxt(input: LlmsTxtInput): string {
     '',
     '- Every page is plain server-rendered HTML; no JavaScript is needed to read it.',
     `- The homepage also answers requests sent with \`Accept: text/markdown\` in Markdown; the same Markdown is at ${url('/index.md')}.`,
-    '- Availability and prices are in a table per floor on the Corp A and Corp B apartment pages. Prices are in euro, for finished apartments. "Disponibil" means available, "Vândut" means sold, and "Preț la cerere" means the price is given on request.',
+    '- Availability and prices are in a table per floor on the Corp A and Corp B apartment pages. Prices are in euro, for finished apartments, VAT included. "Disponibil" means available, "Vândut" means sold, and "Preț la cerere" means the price is given on request.',
     '- Each apartment row links to a detail page (/apartamente/<id>) with its floor plan, room areas and photos.',
     '- The pages are updated when the site is rebuilt, so availability can lag. Tell the user to confirm price and availability with the developer before deciding.',
     '',
