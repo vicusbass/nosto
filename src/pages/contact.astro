@@ -216,6 +216,13 @@ import FAQ from '../components/FAQ.astro';
             >
           </div>
 
+          <!-- Honeypot: hidden from people and screen readers, filled in by bots.
+               Name and timing field are checked in src/utils/contactForm.ts. -->
+          <div class="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+            <label for="ref_code">Lăsați acest câmp gol</label>
+            <input type="text" id="ref_code" name="ref_code" tabindex="-1" autocomplete="off" />
+          </div>
+
           <button
             id="submit-button"
             class="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
@@ -348,6 +355,9 @@ import FAQ from '../components/FAQ.astro';
 
     <script is:inline>
       const form = document.getElementById('contact-form');
+      // On the element, not a variable: this inline script re-runs on every
+      // ClientRouter visit and each visit gets a fresh form.
+      if (form instanceof HTMLFormElement) form.dataset.shownAt = String(Date.now());
       const status = document.getElementById('form-status');
       const confidentialitateCheckbox = document.getElementById('confidentialitate');
       const submitButton = document.getElementById('submit-button');
@@ -429,6 +439,13 @@ import FAQ from '../components/FAQ.astro';
         }
       });
 
+      function showError(message) {
+        if (!status) return;
+        status.textContent = message;
+        status.classList.remove('text-green-600');
+        status.classList.add('text-red-700');
+      }
+
       form?.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (
@@ -439,9 +456,13 @@ import FAQ from '../components/FAQ.astro';
           return;
 
         status.textContent = 'Se trimite...';
+        status.classList.remove('text-red-700');
+        status.classList.add('text-green-600');
         submitButton.disabled = true;
 
         const formData = new FormData(form);
+        // Time since the form was shown; the endpoint drops instant submissions.
+        formData.set('fill_ms', String(Date.now() - Number(form.dataset.shownAt || Date.now())));
 
         // Convert FormData to object, handling multiple checkbox values
         const data = {};
@@ -487,11 +508,28 @@ import FAQ from '../components/FAQ.astro';
               // Storage blocked: the lead is still sent, just not measured.
             }
             window.location.href = '/multumim';
+          } else if (result.blocked) {
+            // Dropped by the spam checks: say it was not sent and offer the
+            // direct email and phone, both clickable.
+            showError(result.message);
+            const links = document.createElement('span');
+            links.className = 'block mt-2';
+            for (const [href, label] of [
+              ['mailto:' + result.email, result.email],
+              ['tel:' + result.phone, result.phone],
+            ]) {
+              const a = document.createElement('a');
+              a.href = href;
+              a.textContent = label;
+              a.className = 'underline mx-2';
+              links.appendChild(a);
+            }
+            status.appendChild(links);
           } else {
-            status.textContent = result.message || 'A apărut o eroare. Încercați din nou.';
+            showError(result.message || 'A apărut o eroare. Încercați din nou.');
           }
         } catch (error) {
-          status.textContent = 'A apărut o eroare de rețea. Încercați din nou.';
+          showError('A apărut o eroare de rețea. Încercați din nou.');
         } finally {
           updateSubmitButtonState();
         }
