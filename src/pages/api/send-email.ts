@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
+import contact from '../../config/contact';
+import { blockedMessage, checkSubmission, emailHtml, emailSubject } from '../../utils/contactForm';
 
 // This is necessary for the API route to be server-rendered
 export const prerender = false;
@@ -8,55 +10,48 @@ const resend = new Resend(import.meta.env.RESEND_API_KEY);
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const data = await request.json();
-    const {
-      prenume,
-      nume,
-      telefon,
-      email,
-      mesaj,
-      informari,
-      intereseaza,
-      modalitate,
-      contact_method,
-    } = data;
+    let data: unknown;
+    try {
+      data = await request.json();
+    } catch {
+      data = null;
+    }
 
-    // Basic validation
-    if (!prenume || !nume || !telefon || !email || !mesaj) {
-      return new Response(JSON.stringify({ message: 'Toate câmpurile sunt obligatorii.' }), {
+    const result = checkSubmission(data);
+
+    if (result.kind === 'invalid') {
+      return new Response(JSON.stringify({ message: result.message }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' },
       });
     }
 
-    // Format checkbox arrays
-    const formatCheckboxValues = (values: string | string[] | undefined) => {
-      if (!values) return 'Nu a fost specificat';
-      if (Array.isArray(values)) {
-        return values.length > 0 ? values.join(', ') : 'Nu a fost specificat';
-      }
-      return values;
-    };
+    // Nothing is mailed. The sender is told, with the email address and phone
+    // number to use instead, in case a real buyer tripped a check.
+    if (result.kind === 'spam') {
+      console.warn(`contact form: dropped submission (${result.reason})`);
+      return new Response(
+        JSON.stringify({
+          message: blockedMessage(contact.email, contact.phone),
+          blocked: true,
+          email: contact.email,
+          phone: contact.phone,
+        }),
+        {
+          status: 422,
+          headers: { 'Content-Type': 'application/json' },
+        }
+      );
+    }
 
-    // Send email using Resend
+    const { fields } = result;
+
     await resend.emails.send({
       from: 'request@nosto.ro',
       to: 'info@nosto.ro',
-      replyTo: email,
-      subject: `Mesaj nou de contact de la ${prenume} ${nume}`,
-      html: `
-        <h3>Mesaj nou de contact</h3>
-        <p><strong>Prenume:</strong> ${prenume}</p>
-        <p><strong>Nume:</strong> ${nume}</p>
-        <p><strong>Telefon:</strong> ${telefon}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Mă interesează:</strong> ${formatCheckboxValues(intereseaza)}</p>
-        <p><strong>Modalitate de achiziție:</strong> ${formatCheckboxValues(modalitate)}</p>
-        <p><strong>Cum dorește să fie contactat:</strong> ${formatCheckboxValues(contact_method)}</p>
-        <p><strong>Mesaj:</strong></p>
-        <p>${mesaj.replace(/\n/g, '<br>')}</p>
-        <p><strong>Acceptă informări comerciale:</strong> ${informari ? 'Da' : 'Nu'}</p>
-      `,
+      replyTo: fields.email,
+      subject: emailSubject(fields),
+      html: emailHtml(fields),
     });
 
     return new Response(JSON.stringify({ message: 'Mesaj trimis cu succes!' }), {
