@@ -22,6 +22,6 @@ export const techDetails = [
   {
     title: 'Amenajări exterioare',
     value:
-      'Amenajări exterioare : gazon si arbori ornamentali in curtea interioară; sistem de irigare; pavaje în zona parcărilor',
+      'Amenajări exterioare : gazon și arbori ornamentali în curtea interioară; sistem de irigare; pavaje în zona parcărilor',
   },
 ];

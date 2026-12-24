@@ -3,13 +3,15 @@ export interface Props {
   title: string;
   id?: string;
   class?: string;
+  /** Set to "h1" when this is the page's main heading. It looks the same as the default h2. */
+  as?: 'h1' | 'h2';
 }
 
-const { title, id, class: className } = Astro.props;
+const { title, id, class: className, as: Heading = 'h2' } = Astro.props;
 ---
 
 <section id={id} class={className}>
   <div class="section-title">
-    <h2 class="px-10">{title}</h2>
+    <Heading class:list={['px-10', { 'page-title': Heading === 'h1' }]}>{title}</Heading>
   </div>
 </section>
