@@ -46,7 +46,8 @@
     font-display: block;
   }
 
-  h2 {
+  h2,
+  .page-title {
     @apply text-3xl md:text-4xl lg:text-5xl font-light text-black;
     font-family: var(--font-heading);
   }
@@ -114,7 +115,7 @@
     background-clip: padding-box;
   }
 
-  .section-title h2 {
+  .section-title :is(h1, h2) {
     @apply text-center;
   }
 
