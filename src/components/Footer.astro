@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import footerLogo from '../assets/footer-logo.svg';
 import { Image } from 'astro:assets';
 import contact from '../config/contact';
+import { twoRoomPage } from '../config/twoRoom.ts';
 ---
 
 <footer class="footer py-8">
@@ -26,6 +27,10 @@ import contact from '../config/contact';
             <a href={contact.address} target="_blank" rel="noopener noreferrer">
               {contact.addressText}
             </a>
+          </p>
+          <p class="flex items-center gap-2">
+            <Icon name="mdi:floor-plan" class="h-5 w-5" />
+            <a href={twoRoomPage.href}>Apartamente 2 camere</a>
           </p>
           <p class="flex items-center gap-2">
             <Icon name="mdi:cookie-cog-outline" class="h-5 w-5" />

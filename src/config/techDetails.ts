@@ -1,7 +1,7 @@
 export const techDetails = [
   {
     title: 'Fundație',
-    value: 'Fundație tip radier general, structura in cadre, zidărie de cărămidă',
+    value: 'Fundație tip radier general, structură în cadre, zidărie de cărămidă',
   },
   {
     title: 'Termoizolație',
@@ -13,7 +13,7 @@ export const techDetails = [
   },
   {
     title: 'Încălzire',
-    value: 'Încălzire in pardoseală cu microcentrală proprie pentru fiecare apartament',
+    value: 'Încălzire în pardoseală cu microcentrală proprie pentru fiecare apartament',
   },
   {
     title: 'Lift',

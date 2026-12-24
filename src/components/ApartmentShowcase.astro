@@ -8,6 +8,8 @@ export interface Props {
     size: string;
     description: string;
     planImage: any;
+    /** Page listing this type across both buildings, when there is one. */
+    allUnits?: { href: string; label: string };
   }>;
 }
 
@@ -77,6 +79,14 @@ const planQuery = (type: string) => `rooms=${type.replace(/ /g, '+').toLowerCase
                   </a>
                 ))}
               </div>
+              {apartment.allUnits && (
+                <a
+                  href={apartment.allUnits.href}
+                  class="text-base text-[var(--color-main-btn)] underline"
+                >
+                  {apartment.allUnits.label}
+                </a>
+              )}
             </div>
           </div>
         </div>

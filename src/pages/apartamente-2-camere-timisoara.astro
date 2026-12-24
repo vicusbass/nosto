@@ -1,0 +1,193 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { sanityClient } from 'sanity:client';
+import Layout from '../layouts/Layout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import plan2 from '../assets/apartmentTypes/tip_2cam.jpg';
+import plan25 from '../assets/apartmentTypes/tip_2_5.jpg';
+import { apartmentTypes } from '../config/home.ts';
+import { buildings } from '../config/buildings.ts';
+import { techDetails } from '../config/techDetails.ts';
+import { twoRoomPage } from '../config/twoRoom.ts';
+import contact from '../config/contact.ts';
+import {
+  availableOfType,
+  buildingName,
+  formatPrice,
+  formatSize,
+  summarize,
+  type ListedUnit,
+} from '../utils/units.ts';
+
+const query = `*[_type in ["unit", "unitCorpB"] && defined(uniqueId) && type in $types]{
+  _type,
+  uniqueId,
+  name,
+  type,
+  price,
+  size,
+  sold,
+  "floor": floor->name
+}`;
+// Not caught: a failed fetch should fail the build, not publish "everything is sold".
+const units = await sanityClient.fetch<ListedUnit[]>(query, { types: twoRoomPage.types });
+
+const describe = (key: string) => apartmentTypes.find((t) => t.key === key)?.description ?? '';
+const groups = [
+  { type: '2', title: 'Apartamente cu 2 camere', plan: plan2 },
+  { type: '2.5', title: 'Apartamente cu 2,5 camere', plan: plan25 },
+].map((group) => ({
+  ...group,
+  description: describe(group.type),
+  units: availableOfType(units, group.type),
+}));
+
+const summary = summarize(groups.flatMap((group) => group.units));
+const fromPrice = summary?.minPrice ? `de la ${formatPrice(summary.minPrice)}, TVA inclus` : null;
+const sizes =
+  summary &&
+  (summary.minSize === summary.maxSize
+    ? formatSize(summary.minSize)
+    : `între ${formatSize(summary.minSize)} și ${formatSize(summary.maxSize)}`);
+
+const included = techDetails.filter((detail) =>
+  ['Încălzire', 'Ferestre', 'Lift'].includes(detail.title)
+);
+---
+
+<Layout
+  title="Apartamente 2 camere de vânzare Timișoara, dezvoltator | Nosto"
+  description={`Apartamente noi cu 2 și 2,5 camere de vânzare în Timișoara, cartier Plopi, direct de la dezvoltator${fromPrice ? `, ${fromPrice}` : ''}. Vezi suprafețe, prețuri și planuri.`}
+>
+  <SectionTitle title="Apartamente cu 2 camere de vânzare în Timișoara" as="h1" />
+
+  <section class="section-x-padding pb-4">
+    <div class="max-w-4xl mx-auto">
+      <p>
+        {
+          summary ? (
+            <>
+              {summary.count === 1
+                ? 'Un apartament disponibil'
+                : `${summary.count} apartamente disponibile`}{' '}
+              cu 2 și 2,5 camere, {sizes}
+              {fromPrice && `, ${fromPrice}`}.
+            </>
+          ) : (
+            'Momentan, toate apartamentele cu 2 și 2,5 camere sunt vândute.'
+          )
+        }
+        {' '}Sunt apartamente noi, în cartierul Plopi, la 12 minute de centru cu mașina, vândute
+        direct de dezvoltator.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contact/" class="btn-primary px-6 py-3">Programează o vizionare</a>
+        <a href={`tel:${contact.phone}`} class="btn-secondary px-6 py-3">Sună {contact.phone}</a>
+        <a
+          href={`https://wa.me/${contact.whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary px-6 py-3 gap-2"
+        >
+          <Icon name="mdi:whatsapp" class="h-5 w-5" aria-hidden="true" />
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {
+    groups.map((group) => (
+      <section class="section-x-padding py-10 md:py-14">
+        <div class="mx-auto grid max-w-[1200px] items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <Image
+            src={group.plan}
+            alt={`Exemplu de plan mobilat: ${group.title.toLowerCase()}`}
+            class="mx-auto max-h-[420px] w-auto max-w-full object-contain rounded-tr-[120px]"
+            width={600}
+            height={460}
+          />
+          <div class="min-w-0">
+            <h2>{group.title}</h2>
+            <p class="mt-4">{group.description}</p>
+            {group.units.length > 0 ? (
+              <table class="mt-6 w-full text-left text-sm md:text-base border-collapse">
+                <thead class="bg-tab-secondary font-heading text-xs md:text-sm uppercase md:tracking-wide">
+                  <tr>
+                    {['Apartament', 'Etaj', 'Suprafață', 'Preț'].map((label) => (
+                      <th scope="col" class="px-1.5 md:px-3 py-2 font-normal">
+                        {label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {group.units.map((unit) => (
+                    <tr class="border-b border-gray-200 align-top">
+                      <th scope="row" class="px-1.5 md:px-3 py-3 font-medium">
+                        <a
+                          href={`/apartamente/${unit.uniqueId}/`}
+                          class="text-[var(--color-main-btn)] hover:underline"
+                        >
+                          <span class="whitespace-nowrap">{unit.name},</span>{' '}
+                          <span class="whitespace-nowrap">{buildingName(unit)}</span>
+                        </a>
+                      </th>
+                      <td class="whitespace-nowrap px-1.5 md:px-3 py-3">{unit.floor ?? '–'}</td>
+                      <td class="whitespace-nowrap px-1.5 md:px-3 py-3">{formatSize(unit.size)}</td>
+                      <td class="whitespace-nowrap px-1.5 md:px-3 py-3">
+                        {formatPrice(unit.price)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p class="mt-6">
+                Momentan nu mai sunt apartamente disponibile de acest tip.{' '}
+                <a href="/contact/" class="text-[var(--color-main-btn)] underline">
+                  Scrie-ne
+                </a>{' '}
+                dacă vrei să afli când apare unul.
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section-x-padding py-10 md:py-14">
+    <div class="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-2 md:gap-16">
+      <div>
+        <h2>Corp A sau Corp B</h2>
+        {
+          buildings.map((building) => (
+            <p class="mt-4">
+              <a
+                href={building.ctas[0].href}
+                class="text-[var(--color-main-btn)] hover:underline font-medium"
+              >
+                {building.name}
+              </a>
+              : {building.description}
+            </p>
+          ))
+        }
+      </div>
+      <div>
+        <h2>Ce include prețul</h2>
+        <p class="mt-4">Prețurile sunt pentru apartamente finisate și includ TVA.</p>
+        <ul class="mt-4 list-disc pl-6 space-y-2">
+          {included.map((detail) => <li>{detail.value}</li>)}
+        </ul>
+        <p class="mt-4">
+          <a href="/#finisaje" class="text-[var(--color-main-btn)] underline"
+            >Vezi pachetele de finisaje</a
+          >
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

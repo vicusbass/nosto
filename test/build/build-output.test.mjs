@@ -105,3 +105,16 @@ test('internal page links use the trailing slash', async () => {
     assert.deepEqual(slashless, [], page);
   }
 });
+
+test('2-room page: built, indexable, in the sitemap and linked from the site', async () => {
+  const path = '/apartamente-2-camere-timisoara/';
+  const markup = await read(`static${path}index.html`);
+  assert.equal([...markup.matchAll(/<h1\b/g)].length, 1);
+  assert.match(markup, /<meta name="robots" content="index, follow"/);
+  assert.match(await read('static/sitemap-0.xml'), new RegExp(`${path}<`));
+  assert.match(await read('static/llms.txt'), new RegExp(path));
+  for (const page of ['index', 'apartamente/index', 'apartamente-b/index']) {
+    const main = (await read(`static/${page}.html`)).match(/<main\b[\s\S]*<\/main>/)[0];
+    assert.ok(main.includes(`href="${path}"`), page);
+  }
+});
