@@ -108,7 +108,7 @@ const availableCount = units.filter((unit) => !unit.sold).length;
                 <tr class={`border-b border-gray-200 ${unit.sold ? 'text-gray-500' : ''}`}>
                   <th scope="row" class="whitespace-nowrap px-3 py-2 font-medium">
                     <a
-                      href={`/apartamente/${unit.uniqueId}`}
+                      href={`/apartamente/${unit.uniqueId}/`}
                       class="text-[var(--color-main-btn)] hover:underline"
                     >
                       {unit.name}

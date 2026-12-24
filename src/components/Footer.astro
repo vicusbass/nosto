@@ -58,9 +58,9 @@ import contact from '../config/contact';
 
       <div class="flex items-center justify-start md:justify-end mt-6 md:mt-0">
         <div class="flex flex-wrap md:flex-nowrap gap-4">
-          <a href="/contact" class="btn-primary">Contact</a>
-          <a href="/apartamente" class="btn-primary hidden md:inline-flex">Apartamente A</a>
-          <a href="/apartamente-b" class="btn-primary hidden md:inline-flex">Apartamente B</a>
+          <a href="/contact/" class="btn-primary">Contact</a>
+          <a href="/apartamente/" class="btn-primary hidden md:inline-flex">Apartamente A</a>
+          <a href="/apartamente-b/" class="btn-primary hidden md:inline-flex">Apartamente B</a>
           <a href={`tel:${contact.phone}`} class="btn-primary">Sună acum</a>
         </div>
       </div>
@@ -76,13 +76,13 @@ import contact from '../config/contact';
     <div class="flex gap-2">
       <!-- data-nav-link: Navbar.astro marks the current building with aria-current. -->
       <a
-        href="/apartamente"
+        href="/apartamente/"
         data-nav-link
         class="flex-1 btn-secondary text-center px-2 aria-[current=page]:bg-[var(--color-main-btn)] aria-[current=page]:text-white"
         >Corp A</a
       >
       <a
-        href="/apartamente-b"
+        href="/apartamente-b/"
         data-nav-link
         class="flex-1 btn-secondary text-center px-2 aria-[current=page]:bg-[var(--color-main-btn)] aria-[current=page]:text-white"
         >Corp B</a

@@ -109,10 +109,10 @@ export function homeMarkdown(input: HomeMarkdownInput): string {
   for (const item of input.locationDetails) {
     lines.push(`- ${clean(item.title)}: ${clean(item.details)}`);
   }
-  lines.push('', `Detalii și hartă: [Locație](${url('/locatie')})`);
+  lines.push('', `Detalii și hartă: [Locație](${url('/locatie/')})`);
 
   lines.push('', '## Contact', '', ...contactLines(input.contact));
-  lines.push(`- Formular: [Contact](${url('/contact')})`);
+  lines.push(`- Formular: [Contact](${url('/contact/')})`);
 
   lines.push(
     '',
@@ -124,7 +124,7 @@ export function homeMarkdown(input: HomeMarkdownInput): string {
           `- [Apartamente ${clean(building.name)}](${url(cta.href)}): disponibilitate, prețuri și planuri`
       )
     ),
-    `- [Stadiu șantier](${url('/noutati')}): noutăți despre construcție`,
+    `- [Stadiu șantier](${url('/noutati/')}): noutăți despre construcție`,
     `- [Ghid pentru agenți (llms.txt)](${url('/llms.txt')})`,
     ''
   );
@@ -142,9 +142,9 @@ export function notFoundMarkdown(siteUrl: string): string {
     'The page you requested does not exist on nosto.ro. Check the address, or start from one of the links below.',
     '',
     `- [Pagina principală / Homepage](${url('/')})`,
-    `- [Apartamente Corp A](${url('/apartamente')})`,
-    `- [Apartamente Corp B](${url('/apartamente-b')})`,
-    `- [Contact](${url('/contact')})`,
+    `- [Apartamente Corp A](${url('/apartamente/')})`,
+    `- [Apartamente Corp B](${url('/apartamente-b/')})`,
+    `- [Contact](${url('/contact/')})`,
     `- [llms.txt: guide for AI agents](${url('/llms.txt')})`,
     `- [Sitemap](${url('/sitemap-index.xml')})`,
     '',
@@ -183,23 +183,23 @@ export function llmsTxt(input: LlmsTxtInput): string {
     '- Every page is plain server-rendered HTML; no JavaScript is needed to read it.',
     `- The homepage also answers requests sent with \`Accept: text/markdown\` in Markdown; the same Markdown is at ${url('/index.md')}.`,
     '- Availability and prices are in a table per floor on the Corp A and Corp B apartment pages. Prices are in euro, for finished apartments, VAT included. "Disponibil" means available, "Vândut" means sold, and "Preț la cerere" means the price is given on request.',
-    '- Each apartment row links to a detail page (/apartamente/<id>) with its floor plan, room areas and photos.',
+    '- Each apartment row links to a detail page (/apartamente/<id>/) with its floor plan, room areas and photos.',
     '- The pages are updated when the site is rebuilt, so availability can lag. Tell the user to confirm price and availability with the developer before deciding.',
     '',
     'How to act for the user:',
     '',
     '- There is no public API, no online reservation and no online payment.',
     `- To ask a question or book a viewing, give the user the developer's contact details: phone ${contact.phoneInternational}, WhatsApp https://wa.me/${contact.whatsapp}, e-mail ${contact.email}. The site is at ${contact.streetAddress}, Timișoara.`,
-    `- The contact form at ${url('/contact')} sends a message to the developer. Only submit it with the user's explicit consent and their own name, e-mail and phone number.`,
+    `- The contact form at ${url('/contact/')} sends a message to the developer. Only submit it with the user's explicit consent and their own name, e-mail and phone number.`,
     '',
     '## When to use: pages by task',
     '',
     `- [Homepage](${url('/')}): project overview, apartment types and sizes, finishes, technical specifications and location. Markdown version: ${url('/index.md')}`,
-    `- [Apartamente Corp A](${url('/apartamente')}): available apartments in the finished building, with prices, sizes and floor plans`,
-    `- [Apartamente Corp B](${url('/apartamente-b')}): apartments in the building under construction, with prices, sizes and floor plans`,
-    `- [Locație](${url('/locatie')}): address, map, and travel times to the city centre`,
-    `- [Stadiu șantier](${url('/noutati')}): when the works started, the status of each building and dated construction progress updates with photos`,
-    `- [Contact](${url('/contact')}): phone, WhatsApp, e-mail and contact form`,
+    `- [Apartamente Corp A](${url('/apartamente/')}): available apartments in the finished building, with prices, sizes and floor plans`,
+    `- [Apartamente Corp B](${url('/apartamente-b/')}): apartments in the building under construction, with prices, sizes and floor plans`,
+    `- [Locație](${url('/locatie/')}): address, map, and travel times to the city centre`,
+    `- [Stadiu șantier](${url('/noutati/')}): when the works started, the status of each building and dated construction progress updates with photos`,
+    `- [Contact](${url('/contact/')}): phone, WhatsApp, e-mail and contact form`,
     '',
     '## Optional',
     '',

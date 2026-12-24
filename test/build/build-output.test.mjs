@@ -84,3 +84,24 @@ test('config.json carries the Accept routes, once, around the filesystem step', 
   assert.equal(config.overrides['404.md'].contentType, 'text/markdown; charset=utf-8');
   assert.equal(config.overrides['llms.txt'].contentType, 'text/plain; charset=utf-8');
 });
+
+test('config.json redirects slashless pages, but not the Ads conversion page or the API', () => {
+  const redirect = config.routes.find((route) => route.headers?.Location === '/$1/');
+  assert.equal(redirect?.status, 308);
+  const re = new RegExp(redirect.src);
+  for (const path of ['/contact', '/locatie', '/noutati', '/apartamente', '/apartamente-b'])
+    assert.match(path, re);
+  assert.match('/apartamente/ap5-b', re);
+  for (const path of ['/', '/contact/', '/multumim', '/api/send-email'])
+    assert.doesNotMatch(path, re);
+});
+
+test('internal page links use the trailing slash', async () => {
+  for (const page of ['index', 'contact/index', 'apartamente/index', '404']) {
+    const markup = await read(`static/${page}.html`);
+    const slashless = [...markup.matchAll(/<a\b[^>]*\shref="(\/[^"?#]*)/g)]
+      .map((match) => match[1])
+      .filter((href) => !href.endsWith('/') && !/\.[^/]+$/.test(href));
+    assert.deepEqual(slashless, [], page);
+  }
+});

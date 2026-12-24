@@ -146,7 +146,7 @@
 
   function handleApartmentClick(apartmentId) {
     if (apartmentId) {
-      window.location.href = `/apartamente/${apartmentId}`;
+      window.location.href = `/apartamente/${apartmentId}/`;
     }
   }
 

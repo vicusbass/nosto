@@ -39,7 +39,7 @@ export const buildings: Building[] = [
     statusLabel: 'Finalizat',
     description:
       'Construcția este finalizată. Apartamentele pot fi vizionate la fața locului și se vând direct de la dezvoltator.',
-    ctas: [{ label: 'Vezi apartamentele', href: '/apartamente' }],
+    ctas: [{ label: 'Vezi apartamentele', href: '/apartamente/' }],
     image: corpAReal,
     imageAlt: 'Corp A finalizat – fațada clădirii cu balcoane, văzută peste spațiul verde amenajat',
     imagePosition: '50% 15%',
@@ -50,7 +50,7 @@ export const buildings: Building[] = [
     statusLabel: 'În construcție',
     description: `Lucrările la al doilea corp sunt în desfășurare, pe terenul alăturat, cu termen de finalizare ${formatLongDate(corpBCompletionDate)}.`,
     completionDate: corpBCompletionDate,
-    ctas: [{ label: 'Vezi apartamentele', href: '/apartamente-b' }],
+    ctas: [{ label: 'Vezi apartamentele', href: '/apartamente-b/' }],
     image: corpABSantier,
     imageAlt: 'Vedere aeriană: Corp A finalizat în stânga, șantierul Corp B cu macara în dreapta',
     imagePosition: '50% 80%',

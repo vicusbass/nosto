@@ -4,11 +4,11 @@ import { Icon } from 'astro-icon/components';
 import headerLogo from '../assets/header-logo.svg';
 import contact from '../config/contact';
 const menuItems = [
-  { name: 'Apartamente A', href: '/apartamente' },
-  { name: 'Apartamente B', href: '/apartamente-b' },
-  { name: 'Locație', href: '/locatie' },
-  { name: 'Stadiu Șantier', href: '/noutati' },
-  // { name: 'Contact', href: '/contact' },
+  { name: 'Apartamente A', href: '/apartamente/' },
+  { name: 'Apartamente B', href: '/apartamente-b/' },
+  { name: 'Locație', href: '/locatie/' },
+  { name: 'Stadiu Șantier', href: '/noutati/' },
+  // { name: 'Contact', href: '/contact/' },
 ];
 ---
 
@@ -30,7 +30,7 @@ const menuItems = [
           </a>
         ))
       }
-      <a href="/contact" class="btn-primary ml-6">Contact</a>
+      <a href="/contact/" class="btn-primary ml-6">Contact</a>
     </div>
     <button
       type="button"
@@ -60,7 +60,7 @@ const menuItems = [
       }
     </ul>
     <div class="menu-contact" style={`--i: ${menuItems.length}`}>
-      <a href="/contact" class="btn-primary menu-cta">Contact</a>
+      <a href="/contact/" class="btn-primary menu-cta">Contact</a>
       <a href={`tel:${contact.phone}`} class="menu-channel heading-font">
         <Icon name="mdi:phone" class="h-6 w-6 color-main-btn" aria-hidden="true" />
         {contact.phone}
@@ -144,10 +144,10 @@ const menuItems = [
       const override = document
         .querySelector('main[data-active-nav]')
         ?.getAttribute('data-active-nav');
-      const path = override || window.location.pathname.replace(/\/+$/, '') || '/';
+      const withSlash = (path) => path.replace(/\/*$/, '/');
+      const path = withSlash(override || window.location.pathname);
       document.querySelectorAll('nav a.nav-link, a[data-nav-link]').forEach((link) => {
-        const href = link.getAttribute('href');
-        const isActive = path === href || path.startsWith(href + '/');
+        const isActive = path.startsWith(withSlash(link.getAttribute('href')));
         if (isActive) {
           link.setAttribute('aria-current', 'page');
         } else {
