@@ -16,6 +16,7 @@ import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
 import agentMarkdown from './integrations/agent-markdown.mjs';
+import trailingSlash from './integrations/trailing-slash.mjs';
 
 export default defineConfig({
   site: 'https://www.nosto.ro',
@@ -41,6 +42,8 @@ export default defineConfig({
     }),
     // Serves Markdown to agents that ask for it; see the file for the routing.
     agentMarkdown(),
+    // Redirects /contact to /contact/ and so on; see the file for the exceptions.
+    trailingSlash(),
   ],
 
   vite: {

@@ -98,7 +98,7 @@ if (unit) {
   fetchError = `Apartamentul cu ID "${unitid}" nu a fost găsit.`;
 }
 
-const backHref = unit?._type === 'unitCorpB' ? '/apartamente-b' : '/apartamente';
+const backHref = unit?._type === 'unitCorpB' ? '/apartamente-b/' : '/apartamente/';
 // What the share sheet (or the copied link's preview) says: the title's facts, minus the brand suffix.
 const shareText = pageTitle.replace(/ \| Nosto$/, '') + ' – Nosto, Timișoara';
 ---
@@ -458,7 +458,7 @@ const shareText = pageTitle.replace(/ \| Nosto$/, '') + ' – Nosto, Timișoara'
           event: 'share',
           method,
           content_type: 'apartment',
-          item_id: location.pathname.split('/').pop(),
+          item_id: location.pathname.split('/').filter(Boolean).pop(),
         });
       });
     }
