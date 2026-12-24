@@ -8,6 +8,7 @@
  */
 
 import { formatLongDate } from './formatDate.ts';
+import { twoRoomPage } from '../config/twoRoom.ts';
 
 export interface AgentContact {
   phone: string;
@@ -124,6 +125,7 @@ export function homeMarkdown(input: HomeMarkdownInput): string {
           `- [Apartamente ${clean(building.name)}](${url(cta.href)}): disponibilitate, prețuri și planuri`
       )
     ),
+    `- [Apartamente 2 camere](${url(twoRoomPage.href)}): apartamentele disponibile cu 2 și 2,5 camere din ambele corpuri`,
     `- [Stadiu șantier](${url('/noutati/')}): noutăți despre construcție`,
     `- [Ghid pentru agenți (llms.txt)](${url('/llms.txt')})`,
     ''
@@ -197,6 +199,7 @@ export function llmsTxt(input: LlmsTxtInput): string {
     `- [Homepage](${url('/')}): project overview, apartment types and sizes, finishes, technical specifications and location. Markdown version: ${url('/index.md')}`,
     `- [Apartamente Corp A](${url('/apartamente/')}): available apartments in the finished building, with prices, sizes and floor plans`,
     `- [Apartamente Corp B](${url('/apartamente-b/')}): apartments in the building under construction, with prices, sizes and floor plans`,
+    `- [Apartamente 2 camere](${url(twoRoomPage.href)}): available 2 and 2.5-room apartments from both buildings in one list, cheapest first`,
     `- [Locație](${url('/locatie/')}): address, map, and travel times to the city centre`,
     `- [Stadiu șantier](${url('/noutati/')}): when the works started, the status of each building and dated construction progress updates with photos`,
     `- [Contact](${url('/contact/')}): phone, WhatsApp, e-mail and contact form`,

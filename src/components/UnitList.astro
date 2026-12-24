@@ -1,5 +1,7 @@
 ---
 import SectionTitle from './SectionTitle.astro';
+import { twoRoomPage } from '../config/twoRoom.ts';
+import { formatPrice } from '../utils/units.ts';
 
 export interface UnitListItem {
   uniqueId: string;
@@ -31,10 +33,6 @@ const TYPE_LABELS: Record<string, string> = {
 };
 
 const UNKNOWN_FLOOR = 'Etaj nespecificat';
-const priceFormatter = new Intl.NumberFormat('ro-RO');
-
-const formatPrice = (price: number) =>
-  price > 0 ? `${priceFormatter.format(price)} €` : 'Preț la cerere';
 
 /** Numeric part of the uniqueId ("ap12-b" -> 12) so units sort naturally within a floor. */
 const unitNumber = (unit: UnitListItem) =>
@@ -61,10 +59,15 @@ const availableCount = units.filter((unit) => !unit.sold).length;
 
 <SectionTitle title={`Lista apartamentelor – ${building}`} id="lista-apartamente-title" />
 <section id="lista-apartamente" class="section-x-padding pb-12">
-  <p class="mb-8 max-w-3xl">
+  <p class="mb-4 max-w-3xl">
     {availableCount} apartamente disponibile din {units.length} în {building}. Prețurile sunt pentru
     apartamente finisate și includ TVA. Apasă pe numele apartamentului pentru plan, suprafețe și
     imagini.
+  </p>
+  <p class="mb-8">
+    <a href={twoRoomPage.href} class="text-[var(--color-main-btn)] underline">
+      {twoRoomPage.linkLabel}
+    </a>
   </p>
   {
     floors.map((floor) => (

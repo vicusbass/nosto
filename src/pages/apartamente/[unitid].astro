@@ -9,6 +9,7 @@ import SectionTitle from '../../components/SectionTitle.astro';
 import FAQ from '../../components/FAQ.astro';
 import Finish from '../../components/Finish.astro';
 import Dotari from '../../components/Dotari.astro';
+import { twoRoomPage } from '../../config/twoRoom.ts';
 
 // Define the unit type
 type UnitType = {
@@ -202,6 +203,11 @@ const shareText = pageTitle.replace(/ \| Nosto$/, '') + ' – Nosto, Timișoara'
                     Descarcă planul
                   </a>
                 </div>
+              )}
+              {twoRoomPage.types.includes(String(unit.type)) && (
+                <a href={twoRoomPage.href} class="text-center text-lg underline">
+                  {twoRoomPage.linkLabel}
+                </a>
               )}
             </div>
 

@@ -17,6 +17,7 @@ import SectionTitle from '../components/SectionTitle.astro';
 import ApartmentShowcase from '../components/ApartmentShowcase.astro';
 import Finish from '../components/Finish.astro';
 import { techDetails } from '../config/techDetails.ts';
+import { twoRoomPage } from '../config/twoRoom.ts';
 import YoutubePlayer from '../components/YoutubePlayer.astro';
 import BuildingStatus from '../components/BuildingStatus.astro';
 import { apartmentTypes, homeHeading, overview, type ApartmentTypeKey } from '../config/home.ts';
@@ -116,6 +117,9 @@ const heroPreload = await getImage({
         apartments={apartmentTypes.map((apartment) => ({
           ...apartment,
           planImage: planImages[apartment.key],
+          allUnits: twoRoomPage.types.includes(apartment.key)
+            ? { href: twoRoomPage.href, label: twoRoomPage.linkLabel }
+            : undefined,
         }))}
       />
     </div>
