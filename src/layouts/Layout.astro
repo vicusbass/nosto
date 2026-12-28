@@ -12,6 +12,8 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  /** Describes `image`; set it whenever `image` is set. Share images are 1200x630 JPEGs. */
+  imageAlt?: string;
   url?: string;
   /** Keep the page out of search engines (e.g. the thank-you page). */
   noindex?: boolean;
@@ -43,6 +45,7 @@ const {
   title,
   description,
   image,
+  imageAlt = 'Proiect Rezidențial Nosto - Apartamente moderne în Timișoara',
   url,
   noindex = false,
   preloadImage,
@@ -61,7 +64,7 @@ const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'RealEstateAgent',
   '@id': new URL('/#organization', siteUrl).href,
-  name: 'Nosto - Proiect Rezidential',
+  name: 'Nosto - Proiect Rezidențial',
   description: siteDescription,
   url: siteUrl.href,
   logo: new URL(headerLogo.src, siteUrl).href,
@@ -126,13 +129,10 @@ const businessSchema = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:locale" content="ro_RO" />
-    <meta property="og:site_name" content="Nosto - Proiect Rezidential" />
+    <meta property="og:site_name" content="Nosto - Proiect Rezidențial" />
 
     <meta name="theme-color" content="#c56d44" />
-    <meta
-      property="og:image:alt"
-      content="Proiect Rezidential Nosto - Apartamente moderne în Timișoara"
-    />
+    <meta property="og:image:alt" content={imageAlt} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
