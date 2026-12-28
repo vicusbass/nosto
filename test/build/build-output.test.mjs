@@ -112,6 +112,9 @@ test('2-room page: built, indexable, in the sitemap and linked from the site', a
   assert.equal([...markup.matchAll(/<h1\b/g)].length, 1);
   assert.match(markup, /<meta name="robots" content="index, follow"/);
   assert.match(await read('static/sitemap-0.xml'), new RegExp(`${path}<`));
+  const image = markup.match(/property="og:image" content="https:\/\/[^/]+(\/[^"]+)"/)[1];
+  assert.equal(image, '/og-apartamente-2-camere.jpg');
+  await read(`static${image}`);
   assert.match(await read('static/llms.txt'), new RegExp(path));
   for (const page of ['index', 'apartamente/index', 'apartamente-b/index']) {
     const main = (await read(`static/${page}.html`)).match(/<main\b[\s\S]*<\/main>/)[0];
